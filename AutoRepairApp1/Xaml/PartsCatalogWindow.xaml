@@ -1,0 +1,48 @@
+﻿<Window x:Class="AutoRepairApp1.Xaml.PartsCatalogWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Каталог запчастей" Height="600" Width="800"
+        WindowStartupLocation="CenterScreen"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="pack://application:,,,/MaterialDesignThemes.Wpf;component/Resources/Roboto/#Roboto">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+            <ComboBox x:Name="CategoryFilterComboBox" 
+                      materialDesign:HintAssist.Hint="Фильтр по категории"
+                      Width="200" Margin="0,0,10,0"
+                      SelectionChanged="CategoryFilterComboBox_SelectionChanged"/>
+            <TextBox x:Name="SearchTextBox" 
+                     materialDesign:HintAssist.Hint="Поиск по названию/артикулу"
+                     Width="300" Margin="0,0,10,0"
+                     TextChanged="SearchTextBox_TextChanged"/>
+            <Button Content="Обновить" 
+                    Style="{StaticResource MaterialDesignRaisedDarkButton}"
+                    Click="RefreshButton_Click"/>
+        </StackPanel>
+
+        <DataGrid x:Name="PartsDataGrid" 
+                  Grid.Row="1"
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  SelectionUnit="FullRow">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="*"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer}" Width="*"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat=C}" Width="*"/>
+                <DataGridTextColumn Header="На складе" Binding="{Binding StockQty}" Width="*"/>
+                <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

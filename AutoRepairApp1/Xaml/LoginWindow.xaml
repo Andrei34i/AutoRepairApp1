@@ -1,0 +1,39 @@
+﻿<!-- XAML/LoginWindow.xaml -->
+<Window x:Class="AutoRepairApp1.Xaml.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Вход в систему" Height="450" Width="525"
+        WindowStartupLocation="CenterScreen"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="pack://application:,,,/MaterialDesignThemes.Wpf;component/Resources/Roboto/#Roboto">
+    <Grid Margin="20">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Автосервис" 
+                       FontSize="24"
+                       HorizontalAlignment="Center" Margin="0,0,0,20"/>
+            <TextBox x:Name="FullNameTextBox" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                     materialDesign:HintAssist.Hint="ФИО"
+                     Margin="0,0,0,10"/>
+            <TextBox x:Name="PhoneTextBox" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                     materialDesign:HintAssist.Hint="Телефон"
+                     Margin="0,0,0,10"/>
+            <TextBox x:Name="EmailTextBox" 
+                     Style="{StaticResource MaterialDesignFloatingHintTextBox}" 
+                     materialDesign:HintAssist.Hint="Email"
+                     Margin="0,0,0,20"/>
+            <Button x:Name="LoginButton" Content="Войти" 
+                    Style="{StaticResource MaterialDesignRaisedDarkButton}" 
+                    Click="LoginButton_Click"
+                    HorizontalAlignment="Stretch"/>
+            <TextBlock x:Name="ErrorMessageTextBlock" 
+                       Foreground="Red" 
+                       TextWrapping="Wrap" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,10,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+    </Grid>
+</Window>
